@@ -3,7 +3,7 @@
 a simple server side app to verify links for the elderly to prevent phishing attempts. 
 
 <p align="center">
-    <img src="screen.png" alt="LinkBalaa home screen: the brand, a link field and a search button" width="420">
+    <img src="sp.png" alt="LinkBalaa — ލިންކު ބަލާ" width="420">
 </p>
 
 `.NET 10 · Razor Pages · Minimal API · SQLite` · no client-side JavaScript required
