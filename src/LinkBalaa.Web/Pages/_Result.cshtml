@@ -1,0 +1,46 @@
+@model LinkBalaa.Web.Domain.CheckResult
+@{
+    var (tone, icon, badge, headline) = Model.Verdict switch
+    {
+        Verdict.Safe => ("safe", "i-check", "ހުއްދަ", "މި ލިންކް ދަނީ ހުއްދަ ވެބްސައިޓަކަށް"),
+        Verdict.Unsafe => ("unsafe", "i-cross", "ނުހުއްދަ", "މި ލިންކް ނުހުޅުއްވާ"),
+        _ => ("unknown", "i-question", "ނޭނގޭ", "މި ލިންކް ބައްލަން ނުކުރެވުނު"),
+    };
+
+    var canLink = Model.Verdict == Verdict.Safe && Model.FinalUrl is not null;
+    var shownUrl = Model.FinalUrl ?? Model.Input;
+    var urlLabel = Model.FinalUrl is not null ? "ދާ ތަން" : "ލިންކް";
+}
+
+<section class="result @tone" role="status">
+    <span class="result-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#@icon" /></svg>
+    </span>
+
+    <p class="badge">@badge</p>
+    <h2>@headline</h2>
+
+    @if (!string.IsNullOrWhiteSpace(shownUrl))
+    {
+        <div class="dest">
+            <span class="dest-label">@urlLabel</span>
+            @if (canLink)
+            {
+                <a class="dest-url" dir="ltr" lang="en" href="@Model.FinalUrl" rel="noopener noreferrer nofollow">@Model.FinalUrl</a>
+            }
+            else
+            {
+                <span class="dest-url" dir="ltr" lang="en">@shownUrl</span>
+            }
+        </div>
+    }
+
+    @if (Model.Verdict == Verdict.Unsafe)
+    {
+        <p class="advice">އުންމީދު ނުކުރައްވާ ލިންކެއް ނަމަ، ނުހުޅުއްވާ.</p>
+    }
+    else if (Model.Verdict == Verdict.Unknown)
+    {
+        <p class="advice">ކުޑަ އިރުކޮޅަކުން އަލުން ބައްލަވާ.</p>
+    }
+</section>

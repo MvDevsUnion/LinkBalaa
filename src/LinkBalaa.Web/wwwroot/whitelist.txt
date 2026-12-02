@@ -1,0 +1,24 @@
+# Matching is host-only: every path on a listed host is allowed.
+# One domain per line. '#' starts a comment.
+#   example.com     -> exactly that host
+#   *.example.com   -> the apex and any subdomain
+
+# Bank of Maldives
+www.bankofmaldives.com.mv
+
+# Authorized scam links 
+rewards.bankofmaldives.com.mv 
+apps.bankofmaldives.com.mv
+offers.merchants.bankofmaldives.com.mv
+dashboard.merchants.bankofmaldives.com.mv
+
+# eFaas
+efaas.gov.mv
+
+# police
+police.gov.mv
+
+# Maldives Islamic Bank
+www.mib.com.mv
+faisanet.mib.com.mv
+applynow.mib.com.mv

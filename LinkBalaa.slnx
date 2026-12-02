@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LinkBalaa.Web/LinkBalaa.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LinkBalaa.Tests/LinkBalaa.Tests.csproj" />
+  </Folder>
+</Solution>

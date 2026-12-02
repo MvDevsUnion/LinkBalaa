@@ -1,0 +1,15 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "މައްސަލަ";
+}
+
+<section class="prose">
+    <h1>މައްސަލައެއް ދިމާވެއްޖެ.</h1>
+    <p>އަލުން މަސައްކަތްކުރައްވާ.</p>
+
+    @if (Model.ShowRequestId)
+    {
+        <p><strong>ރިކުއެސްޓް އައިޑީ:</strong> <code dir="ltr">@Model.RequestId</code></p>
+    }
+</section>

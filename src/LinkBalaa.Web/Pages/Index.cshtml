@@ -1,0 +1,55 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "ލިންކް ބައްލަވާ";
+}
+
+@if (Model.Result is null)
+{
+    <section class="hero">
+        <div class="hero-art" aria-hidden="true">
+            <span class="hero-art-ring"></span>
+            <span class="hero-art-disc">
+                <svg viewBox="0 0 24 24"><use href="#i-link" /></svg>
+            </span>
+            <span class="hero-art-badge">
+                <svg viewBox="0 0 24 24"><use href="#i-check" /></svg>
+            </span>
+        </div>
+
+        <h1 class="hero-brand">ލިންކު ބަލާ</h1>
+    </section>
+}
+
+<form method="post" class="checker" novalidate>
+    <label asp-for="Link" class="visually-hidden">ލިންކް</label>
+    <div class="input-row">
+        <input asp-for="Link"
+               type="text"
+               dir="ltr"
+               lang="en"
+               inputmode="url"
+               placeholder="bankofscam.com/…"
+               autocomplete="off"
+               autocapitalize="off"
+               spellcheck="false"
+               maxlength="2048"
+               autofocus />
+        <button type="submit" aria-label="ބައްލަވާ">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg>
+            <span class="visually-hidden">ބައްލަވާ</span>
+        </button>
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <p class="error" role="alert">
+            @ViewData.ModelState.Values.SelectMany(v => v.Errors).FirstOrDefault()?.ErrorMessage
+        </p>
+    }
+</form>
+
+@if (Model.Result is not null)
+{
+    <partial name="_Result" model="Model.Result" />
+}
